@@ -35,7 +35,7 @@ repos:
           - mdformat-gfm
           - mdformat-gfm-alerts
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.6
+    rev: v0.17.7
     hooks:
       - id: ruff-check
         args: [--fix, --exit-non-zero-on-fix]
@@ -50,11 +50,11 @@ repos:
     hooks:
       - id: yamlfmt
   - repo: https://github.com/djlint/djLint
-    rev: v1.54.5
+    rev: v1.54.8
     hooks:
       - id: djlint-reformat-django
   - repo: https://github.com/sphinx-contrib/sphinx-lint
-    rev: v1.0.2
+    rev: v1.1.0
     hooks:
       - id: sphinx-lint
 ci:
