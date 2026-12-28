@@ -52,9 +52,9 @@ template. Django will search for templates in the following order::
     app_name/welcomeworkflow_form.html
     app_name/workflow_form.html
 
-Last but not least you will need a template for the workflow detail view.
-You don't need to add any content here, but lets add a little information
-to make your workflow feel more alive.
+Last but not least you will need a template for the workflow detail view. This
+template can be empty, but let's add a little information to make your workflow
+feel more alive.
 
 .. code-block:: html
 

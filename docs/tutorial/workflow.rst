@@ -92,10 +92,9 @@ can return a list of following or child tasks. This is how your workflow
 can take different paths. If there is no return value, it will
 follow all possible edges defined in ``edges``.
 
-The ``end`` task does no work. It is also not needed.
-It is just added for readability and could be omitted. Any tasks that does
-not have a child task defined in ``edges`` or returns an empty list is
-considered a workflow end.
+The ``end`` task does no work and exists only for readability, so you can omit
+it. Any tasks that does not have a child task defined in ``edges`` or returns
+an empty list is considered a workflow end.
 
 To make your workflow available to users you will need to add the workflow URLs
 to your ``urls.py``:

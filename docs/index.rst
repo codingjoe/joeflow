@@ -118,9 +118,10 @@ business.
 People
 ------
 
-Joeflow is build with all users in mind. Managers should be able to develop
-great workflows. Users should able to interact with the tasks every single
-day. And developers should be able to rapidly develop and test new features.
+Joeflow is build with all users in mind. Managers should be able to shape
+workflows to fit their process. Users should able to interact with the tasks
+every single day. And developers should be able to rapidly develop and test new
+features.
 
 Free
 ----
