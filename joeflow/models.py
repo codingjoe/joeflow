@@ -82,12 +82,9 @@ class Workflow(models.Model, metaclass=WorkflowBase):
 
     def save(self, **kwargs):
         if self.pk:
-            try:
-                update_fields = kwargs["update_fields"]
-            except KeyError:
-                pass
-            else:
-                update_fields.append("modified")
+            update_fields = kwargs.get("update_fields")
+            if update_fields is not None:
+                kwargs["update_fields"] = [*update_fields, "modified"]
         super().save(**kwargs)
 
     edges: list[tuple[typing.Any, typing.Any]] = None
@@ -648,13 +645,11 @@ class Task(models.Model):
 
     def save(self, **kwargs):
         if self.pk:
-            try:
-                update_fields = kwargs["update_fields"]
-            except KeyError as e:
+            update_fields = kwargs.get("update_fields")
+            if update_fields is None:
                 msg = "You need to provide explicit 'update_fields' to avoid race conditions."
-                raise ValueError(msg) from e
-            else:
-                update_fields.append("modified")
+                raise ValueError(msg)
+            kwargs["update_fields"] = [*update_fields, "modified"]
         super().save(**kwargs)
 
     def get_absolute_url(self):

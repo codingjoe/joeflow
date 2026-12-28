@@ -504,6 +504,22 @@ class TestTask:
         task.refresh_from_db()
         assert task.modified > modified_date
 
+    def test_save__does_not_mutate_callers_update_fields(self, db):
+        workflow = workflows.SimpleWorkflow.objects.create()
+        task = workflow.task_set.create()
+        update_fields = ["name"]
+        task.save(update_fields=update_fields)
+        assert update_fields == ["name"]
+
+    def test_save__update_fields_none_is_a_clear_error(self, db):
+        workflow = workflows.SimpleWorkflow.objects.create()
+        task = workflow.task_set.create()
+        expected_error = (
+            "You need to provide explicit 'update_fields' to avoid race conditions."
+        )
+        with pytest.raises(ValueError, match=re.escape(expected_error)):
+            task.save(update_fields=None)
+
     def test_save__no_update_fields(self, db):
         workflow = workflows.SimpleWorkflow.objects.create()
         task = workflow.task_set.create()
