@@ -89,13 +89,12 @@ the start tasks and the second item the end tasks.
 
 Note that the ``has_user`` task has two different return values. A task
 can return a list of following or child tasks. This is how your workflow
-can take different paths. If there is no return value, it will simply
+can take different paths. If there is no return value, it will
 follow all possible edges defined in ``edges``.
 
-The ``end`` task, does not really do anything. It is also not really needed.
-It is just added for readability and could be omitted. Any tasks that does
-not have a child task defined in ``edges`` or returns an empty list is
-considered a workflow end.
+The ``end`` task does no work and exists only for readability, so you can omit
+it. Any tasks that does not have a child task defined in ``edges`` or returns
+an empty list is considered a workflow end.
 
 To make your workflow available to users you will need to add the workflow URLs
 to your ``urls.py``:

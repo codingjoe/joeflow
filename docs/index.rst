@@ -94,11 +94,11 @@ may look like:
 Design Principles
 =================
 
-Common sense is better than convention
---------------------------------------
+Common sense over convention
+----------------------------
 
 Joeflow does not follow any academic modeling notation developed by a poor PhD
-student who actually never worked a day in their life. Businesses are already
+student who never worked a day in their life. Businesses are already
 complex which is why Joeflow is rather simple. There are only two types of
 tasks – human & machine – as well as edges to connect them. It's so simple a
 toddler (or your CEO) could design a workflow.
@@ -118,9 +118,10 @@ business.
 People
 ------
 
-Joeflow is build with all users in mind. Managers should be able to develop
-better workflows. Users should able to interact with the tasks every single
-day. And developers should be able to rapidly develop and test new features.
+Joeflow is build with all users in mind. Managers should be able to shape
+workflows to fit their process. Users should able to interact with the tasks
+every single day. And developers should be able to rapidly develop and test new
+features.
 
 Free
 ----
