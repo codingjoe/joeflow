@@ -5,7 +5,7 @@ Testing your workflow
 
 Joeflow is designed to make testing as simple as possible. Machine tasks are
 the simplest to test. You just call the method on the workflow. Following our
-example, your tests could looks something like this:
+example, your tests could look like this:
 
 
 .. code-block:: python
@@ -85,8 +85,8 @@ example:
             self.assertFalse(workflow.user)
             self.assertTrue(workflow.task_set.succeeded().filter(name="start").exists())
 
-Note that the start task is somewhat special, since it does not need a
-running workflow. You can test any other task by simply creating the
+Note that the start task is special, since it does not need a
+running workflow. You can test any other task by creating the
 workflow and task in during test setup. In those cases you will need
 pass the task primary key. You can find more information about this
 in the :ref:`URLs documentation<topic-urls>`.

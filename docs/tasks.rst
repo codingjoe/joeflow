@@ -53,7 +53,7 @@ Machine tasks have three different allowed return values all of which will
 cause the workflow to behave differently:
 
 :class:`None`:
-    If a task returns ``None`` or anything at all the workflow will just
+    If a task returns ``None`` or any value at all the workflow will just
     proceed as planed and follow all outgoing edges and execute the next
     tasks.
 
@@ -97,8 +97,8 @@ cause the workflow to behave differently:
 
 :class:`False`:
     A task can also return a boolean. Should a task return ``False`` the
-    workflow will wait until the condition changes to ``True`` (or anything but
-    ``False``)::
+    workflow will wait until the condition changes to ``True`` (or any value
+    other than ``False``)::
 
         from joeflow import tasks
         form joeflow.workflows import Workflow
